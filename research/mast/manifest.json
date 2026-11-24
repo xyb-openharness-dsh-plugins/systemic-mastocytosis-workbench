@@ -1,0 +1,48 @@
+{
+  "disease": "Systemic Mastocytosis",
+  "diseaseZh": "系统性肥大细胞增多症",
+  "source": "ClinicalTrials.gov API v2",
+  "snapshotDate": "2026-11-24",
+  "retrievedAt": "2026-11-24T14:20:57.671Z",
+  "recordCount": 114,
+  "dbCount": 114,
+  "sourceStatusRows": 4,
+  "queries": [
+    {
+      "query": "Systemic Mastocytosis",
+      "source_id": "ctgov-sm",
+      "state": "ok",
+      "total_count": 107,
+      "fetched_count": 107
+    },
+    {
+      "query": "Indolent Systemic Mastocytosis",
+      "source_id": "ctgov-ism",
+      "state": "ok",
+      "total_count": 22,
+      "fetched_count": 22
+    },
+    {
+      "query": "Advanced Systemic Mastocytosis",
+      "source_id": "ctgov-advsm",
+      "state": "ok",
+      "total_count": 21,
+      "fetched_count": 21
+    },
+    {
+      "query": "Mast Cell Leukemia",
+      "source_id": "ctgov-mcl",
+      "state": "ok",
+      "total_count": 74,
+      "fetched_count": 74
+    }
+  ],
+  "files": {
+    "trials.jsonl": {
+      "sha256": "3546adae543443118fc16a137e158d4492afb35d95377f8ed04489f3ca73195c"
+    },
+    "trials.sqlite": {
+      "sha256": "500a0c9ea9475db0d05c53f321f3ad3b6ef7b8f4370b9af9c7ed3878da00b50a"
+    }
+  }
+}

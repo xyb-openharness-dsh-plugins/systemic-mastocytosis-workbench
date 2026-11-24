@@ -1,44 +1,60 @@
 # 小肥宝 MastPal · 系统性肥大细胞增多症工作台
 
-面向系统性肥大细胞增多症（Systemic Mastocytosis · 小肥宝 MastPal · NCCN #28 / 罕见病 #75）患者与照护者的本机优先工作台：ISM/SSM/ASM/SM-AHN/MCL 亚型与 KIT D816V 负荷、B/C 发现原话照录、类胰蛋白酶/KIT VAF/血象/ALP/骨密度/过敏潮红自评 4 组 8 项指标与一图秀、阿伐替尼/米哚妥林/抗介质治疗与肾上腺素笔应急专护
+> **Systemic Mastocytosis Workbench · NCCN #28 / 罕见病 #75 · 版本 `v0.1.0`**
+> 本机优先、私密三出口隔离的患者与照护者随访工作台（当前 `0 患者访谈 · 0 临床审核`；仅做个人客观记录整理与复诊准备，不做诊断、不推算分型、不推荐用药）。
 
-这是接入骨架，尚未实现真实业务。初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
+---
 
-## 开发顺序
+## 疾病概要
 
-先共创SPEC和候选数据关系，再交付HTML交互工作台；由用户确认对应版本/模块后，复核SCHEMA/API并实现生产功能。确认记录见docs/PROTOTYPE-REVIEW.md；模型不依赖前端Tab/流程。模板骨架不是业务已确认。
+### 1. 定义
+系统性肥大细胞增多症（Systemic Mastocytosis, SM · ICD-10: D47.02 / C96.21）是一类以克隆性异常肥大细胞在骨髓及皮肤、肝脾、胃肠道、骨骼等器官浸润增殖为特征的罕见髓系肿瘤，90% 以上成人患者携带 `KIT D816V` 激活突变。WHO/ICC 分为惰性（ISM）、骨髓型（BMM）、冒烟型（SSM）及进展型（AdvSM：ASM、SM-AHN、MCL）。本工作台仅原话照录病历中的亚型、B 发现与 C 发现，绝不系统推算。
 
-## 当前能力
+### 2. 医学资料规范和指南情况
+- **NCCN Systemic Mastocytosis Guidelines (#28)**：[官方入口（需注册）](https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1490) — 对齐 ISM/SSM/ASM/SM-AHN/MCL 分型原话、阿伐替尼/米哚妥林与抗介质随访框架；
+- **中国罕见病目录（#75 系统性肥大细胞增多症）** — 辅助患者归集骨髓病理、KIT D816V 与血清类胰蛋白酶复诊记录；
+- **NCI CTCAE v5.0**：[官方 PDF 原件](https://ctep.cancer.gov/protocoldevelopment/electronic_applications/docs/CTCAE_v5_Quick_Reference_5x7.pdf) — 对齐血小板减少（PLT）、中性粒细胞减少（ANC）、贫血（HB）与过敏反应客观分级口径；
+- **ClinicalTrials.gov API v2 离线快照（2026-11-24）**：共去重实采 **114 条** 系统性肥大细胞增多症临床试验，登记状态一律标注「未核实」。
 
-- 一个 DSH 工作台注册、认证的健康接口、版本展示与标准/大字切换。
-- 已明确选择布局：business-first。business-first 使用 customFrame；模板不创建会话或复制聊天。需要 AI 协助时按官方合同接入原生 conversation 和会话管理。
-- 无业务数据库、无演示患者、无真实密钥；所有业务页按确认 spec 逐项实现。
+### 3. 目前治疗全景概要
+- **基础抗介质与应急管理**：规避个人诱因（膜翅目昆虫叮咬、温度骤变、造影剂/NSAIDs 等），规范使用 H1/H2 抗组胺药、色甘酸钠，并随身配备 2 支有效期内肾上腺素自动注射笔；
+- **靶向与减瘤治疗**：高选择性 KIT D816V 抑制剂阿伐替尼（Avapritinib）与米哚妥林（Midostaurin），用药期严密监测血小板（PLT <50 ×10⁹/L 警戒）、眶周水肿与出血风险；
+- **4 组 8 项核心指标**：`TRYPTASE`（类胰蛋白酶）、`KIT_VAF`（KIT D816V VAF%）、`ANC`、`PLT`、`HB`、`ALP`、`BMD_T`（骨密度 DXA T 值）及 `SM_ANAPHYLAXIS_FLUSH`（过敏潮红离散自评节点，只画节点不连线）。
 
-## 开发与本地验收
+### 4. 发展趋势
+新一代外周高选择性、低脑穿透 KIT D816V 抑制剂（如 Bezuclastinib、Elenestinib）正推进非进展型 ISM/SSM 与进展型 AdvSM 多中心研究。本台临床试验页展示「研究目的 / 给药方式 / 用药方案与关键入排」三要素与 `.tc-score` 评分方块，并强制执行健康人群/预防性疫苗红线排除（`pct: 0`）。
 
-需要 Node.js 22+、Git、包管理器和可用 DSH Desktop；采用 SQLite 时另核验 node:sqlite 版本条件。宿主 peers 的范围仅是模板基线，请与目标 Desktop 实际依赖核对。
+---
+
+## 界面实机渲染截图墙（1280×860 2x）
+
+| 01 看板总览（档案 A · ISM） | 02 4 组 8 项 194px 3D 翻转指标卡 |
+| :---: | :---: |
+| ![看板总览](docs/shots/v0.1/01-dashboard-overview.png) | ![3D 翻转指标卡](docs/shots/v0.1/02-metrics-cards-flip.png) |
+
+| 03 多指标病情一图秀（曲线 + 泳道 + 离散节点） | 04 治疗历程与专科新增弹窗 |
+| :---: | :---: |
+| ![多指标一图秀](docs/shots/v0.1/03-timeline-chart.png) | ![治疗历程弹窗](docs/shots/v0.1/04-treatment-dialog.png) |
+
+| 05 KIT D816V 负荷与类胰蛋白酶基线 | 06 专护：TKI 血小板与安全随访 |
+| :---: | :---: |
+| ![KIT与类胰蛋白酶](docs/shots/v0.1/05-kit-tryptase.png) | ![TKI安全随访](docs/shots/v0.1/06-care-tki-safety.png) |
+
+| 07 临床试验三要素与评分方块 | 08 资料库与报告原文（PageView） |
+| :---: | :---: |
+| ![临床试验匹配](docs/shots/v0.1/07-trials-match.png) | ![资料库报告](docs/shots/v0.1/08-records-docs.png) |
+
+| 09 私密记录隔离区（三出口隔离） | 10 疾病概要抽屉（36 号） |
+| :---: | :---: |
+| ![私密记录区](docs/shots/v0.1/09-visits-private.png) | ![疾病概要抽屉](docs/shots/v0.1/10-disease-primer.png) |
+
+---
+
+## 快速验证与构建
 
 ```bash
-npm install
-npm run check
-npm run pack:check
-npm pack
+npm run build      # 生成 lib/version.js、lib/client.js 与 public/ 定点移植产物
+npm run check      # 前端语法门禁 + CSS 类覆盖率门禁 + 全量静态门禁 + 单测
+npm run audit      # 45 项全量合规审计
+npm pack           # 打包可装入 DSH Desktop 的 .tgz 安装包
 ```
-
-`npm run check` 只保证"能装"（语法 + 装包合同），第一天就该是绿的。`npm run audit` 管"还是不是家族里的一员"：版本三处一致、`lib/layout.js` 面板参数单一来源、检查链完整、文档与密钥卫生，**只看代码与文件，不看文档自述**。新项目刚生成时 audit 必然有 fail，那是待办清单；交付/发布前必须清零，存在 fail 不得发布（`npm run release:check` 一次跑完两者）。
-
-跑的时间点：**每次改完**跑 `check`；**G2 原型确认后、写业务代码前**先跑一次 `audit`（这时缺的多是 `lib/layout.js`、`VERSION` 这类结构，越早补越便宜）；**交付/装机前**必须跑 `release:check`；**发布或投稿前**把 `npm run audit --json` 的 `xx/xx 通过 · N 失败 · M 待人工` 抄进 `docs/RELEASE.md` 的「家族一致性」一行。`✗` 是结构缺口（补齐，或在 `docs/DEV-REQUIREMENTS-<日期>.md` 写明偏离理由并由用户确认），`!` 是需人工判断的项（逐条给「已人工确认 / 确实没有」）。
-
-`npm install` 可能按 npm 策略解析 peer；勿为消警告重复打包宿主 runtime。客户端本身是单文件；引入 TS/组件库后需添加构建步骤并保留单文件导出。
-
-本地安装入口以当前 Desktop/CLI 帮助为准。安装后按 [docs/06-VALIDATION-AND-RELEASE.md](docs/06-VALIDATION-AND-RELEASE.md) 与官方自测完成真实 UI 验收，并填写 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)。静态检查不代表已加载。
-
-Logo 来源与使用限制见 assets/README.md。许可证、作者、仓库/发布策略由本项目维护者确认后填写；模板默认为 private/UNLICENSED。
-
-感谢小x宝社区、DataElement 社区，以及 sam / hhx / 繁华的 ❤️ 贡献。
-
-初始化来源记录见 `.dsh-wb-starter.json`。更新社区脚手架不会覆盖本项目；需要升级时先用相同确认配置在临时目录生成，再审阅差异。CLI 用法见 [docs/CLI-GIT.md](docs/CLI-GIT.md)。
-
-## HTML先行与数据演进
-
-业务开发前先交付HTML交互工作台原型、实际预览并由用户确认版本/hash和范围。数据设计先区分领域事实、流程状态和页面读模型，走查前端/流程变化、兼容与迁移；原型对象不直接作为表。见[规范](docs/14-HTML-AND-DATA-CONTRACT.md)。
