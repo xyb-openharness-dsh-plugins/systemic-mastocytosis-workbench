@@ -1,0 +1,5 @@
+- insert:
+    - id: mast-main
+      name: "@xyb-community/systemic-mastocytosis-workbench"
+      config:
+        root: !!js dshHomePath('mast')
